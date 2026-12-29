@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Darkhunt packages</title>
+<style>
+  body { font: 16px/1.5 system-ui, sans-serif; max-width: 52rem; margin: 3rem auto; padding: 0 1rem; color: #1b1f24; background: #fff }
+  pre { background: #f3f4f6; padding: 1rem; overflow-x: auto; border-radius: 6px }
+  @media (prefers-color-scheme: dark) { body { color: #e6e8eb; background: #14171a } pre { background: #23272c } a { color: #8ab4ff } }
+</style>
+<h1>Darkhunt packages</h1>
+<p>Linux packages of <a href="https://github.com/darkhunt-security/darkhunt-inspect-installer">Darkhunt Inspect</a>, for Intel, AMD and ARM.
+After this setup, new versions come with the updates of your system.</p>
+<h2>Ubuntu and Debian</h2>
+<pre>sudo mkdir -p /etc/apt/keyrings
+curl -fsSL https://packages.darkhunt.ai/key.asc | sudo tee /etc/apt/keyrings/darkhunt.asc &gt; /dev/null
+echo "deb [signed-by=/etc/apt/keyrings/darkhunt.asc] https://packages.darkhunt.ai/apt stable main" | sudo tee /etc/apt/sources.list.d/darkhunt.list
+sudo apt-get update
+sudo apt-get install darkhunt-inspect</pre>
+<h2>SUSE and openSUSE</h2>
+<pre>sudo rpm --import https://packages.darkhunt.ai/key.asc
+sudo zypper addrepo https://packages.darkhunt.ai/rpm/darkhunt.repo
+sudo zypper install darkhunt-inspect</pre>
+<h2>Red Hat, Rocky Linux, AlmaLinux and Fedora</h2>
+<pre>sudo curl -fsSL -o /etc/yum.repos.d/darkhunt.repo https://packages.darkhunt.ai/rpm/darkhunt.repo
+sudo dnf install darkhunt-inspect</pre>
+<h2>The key</h2>
+<p>Everything here is signed with <a href="key.asc">this key</a>. Its fingerprint:</p>
+<pre>2F8C 8D3A 239F C0CC AEDA  1F5A 4AF8 43ED 37B3 BC2D</pre>
+</html>

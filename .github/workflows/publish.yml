@@ -1,0 +1,72 @@
+name: Publish
+
+# Started by hand, because not every release of Darkhunt Inspect goes to the servers of all users.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version to add, such as 0.41.0. Empty: publish again what the file versions says"
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tools
+        run: sudo apt-get update -qq && sudo apt-get install -qq -y apt-utils createrepo-c rpm
+      - name: Get the releases, check them, and build and sign the repositories
+        env:
+          PACKAGES_SIGNING_KEY: ${{ secrets.PACKAGES_SIGNING_KEY }}
+          VERSION: ${{ inputs.version }}
+        run: scripts/build.sh site "$VERSION"
+      - name: Install and update from them on Ubuntu, Debian, openSUSE and Rocky Linux
+        run: scripts/check.sh site
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - uses: actions/upload-artifact@v4
+        with:
+          name: versions
+          path: versions
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: https://packages.darkhunt.ai
+    steps:
+      - uses: actions/deploy-pages@v4
+
+  # Only what is really published goes into the file.
+  remember:
+    needs: deploy
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: versions
+      - run: |
+          git add versions
+          git diff --cached --quiet && exit 0
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit -q -m "Published: $(tr '\n' ' ' < versions)"
+          git push -q
