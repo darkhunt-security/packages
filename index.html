@@ -10,18 +10,22 @@
 </style>
 <h1>Darkhunt packages</h1>
 <p>Linux packages of <a href="https://github.com/darkhunt-security/darkhunt-inspect-installer">Darkhunt Inspect</a>, for Intel, AMD and ARM.
-After this setup, new versions come with the updates of your system.</p>
-<h2>Ubuntu and Debian</h2>
+After the installation, new versions come with the updates of your system.</p>
+<h2>In one line</h2>
+<pre>curl -fsSL https://packages.darkhunt.ai/install.sh | sudo sh</pre>
+<p>For Ubuntu, Debian, SUSE, Red Hat and similar systems. <a href="install.sh">The script</a> does the same as the commands below.</p>
+<h2>Step by step</h2>
+<h3>Ubuntu and Debian</h3>
 <pre>sudo mkdir -p /etc/apt/keyrings
 curl -fsSL https://packages.darkhunt.ai/key.asc | sudo tee /etc/apt/keyrings/darkhunt.asc &gt; /dev/null
 echo "deb [signed-by=/etc/apt/keyrings/darkhunt.asc] https://packages.darkhunt.ai/apt stable main" | sudo tee /etc/apt/sources.list.d/darkhunt.list
 sudo apt-get update
 sudo apt-get install darkhunt-inspect</pre>
-<h2>SUSE and openSUSE</h2>
+<h3>SUSE and openSUSE</h3>
 <pre>sudo rpm --import https://packages.darkhunt.ai/key.asc
 sudo zypper addrepo https://packages.darkhunt.ai/rpm/darkhunt.repo
 sudo zypper install darkhunt-inspect</pre>
-<h2>Red Hat, Rocky Linux, AlmaLinux and Fedora</h2>
+<h3>Red Hat, Rocky Linux, AlmaLinux and Fedora</h3>
 <pre>sudo curl -fsSL -o /etc/yum.repos.d/darkhunt.repo https://packages.darkhunt.ai/rpm/darkhunt.repo
 sudo dnf install darkhunt-inspect</pre>
 <h2>The key</h2>

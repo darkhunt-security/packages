@@ -4,8 +4,9 @@ This repository publishes the `apt` and `rpm` packages of
 [Darkhunt Inspect](https://github.com/darkhunt-security/darkhunt-inspect-installer)
 at `packages.darkhunt.ai`, with GitHub Pages.
 
-**No version is published yet.** Until then, install Darkhunt Inspect as its
-[README](https://github.com/darkhunt-security/darkhunt-inspect-installer#quick-start) says.
+```bash
+curl -fsSL https://packages.darkhunt.ai/install.sh | sudo sh
+```
 
 ## Publish a version
 
@@ -25,5 +26,6 @@ If a step fails, the site stays as it was. To take a version back, remove it fro
 |---|---|
 | `key.asc` | the public key of the packages and lists, fingerprint `2F8C 8D3A 239F C0CC AEDA 1F5A 4AF8 43ED 37B3 BC2D` |
 | `release-key.pem` | the public key of the releases of Darkhunt Inspect |
+| `install.sh` | installs the package with one line, on the site at `packages.darkhunt.ai/install.sh` |
 | `scripts/build.sh` | builds the site |
 | `scripts/check.sh` | tries the site on real systems, before or after it is published |
