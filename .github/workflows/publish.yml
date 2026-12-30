@@ -22,6 +22,11 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+      - name: What is published
+        run: |
+          git fetch -q --depth 1 origin published
+          git show FETCH_HEAD:versions > versions
+          cat versions
       - name: Tools
         run: sudo apt-get update -qq && sudo apt-get install -qq -y apt-utils createrepo-c rpm
       - name: Get the releases, check them, and build and sign the repositories
@@ -52,7 +57,7 @@ jobs:
     steps:
       - uses: actions/deploy-pages@v4
 
-  # Only what is really published goes into the file.
+  # Only what is really published goes into the file. It is on a branch of its own, because main takes pull requests only.
   remember:
     needs: deploy
     runs-on: ubuntu-24.04
@@ -61,6 +66,8 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: published
       - uses: actions/download-artifact@v4
         with:
           name: versions

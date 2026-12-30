@@ -18,6 +18,8 @@ Actions > **Publish** > Run workflow, with the version, such as `0.41.0`. The jo
 3. installs, updates and removes the program on Ubuntu, Debian, openSUSE and Rocky Linux;
 4. publishes the site, and then writes the versions into the file `versions`.
 
+That file is on the branch `published`, which has nothing else. The branch `main` takes pull requests only.
+
 If a step fails, the site stays as it was. To take a version back, remove it from `versions` and run the job without a version.
 
 ## Files
