@@ -56,7 +56,23 @@ else
   has "$new"
   dnf remove -y darkhunt-inspect
 fi
-command -v darkhunt-inspect && wrong "still there" || true
+if command -v darkhunt-inspect; then wrong "still there"; fi
+
+# The same with one line, on a system that does not know us yet. A second time does no harm.
+rm -f /etc/apt/sources.list.d/darkhunt.list /etc/apt/keyrings/darkhunt.asc /etc/zypp/repos.d/darkhunt.repo /etc/yum.repos.d/darkhunt.repo
+if command -v rpm >/dev/null; then rpm -e --allmatches gpg-pubkey-37b3bc2d || true; fi
+get install.sh /tmp/install.sh
+if [ -d /site ]; then # some of these images have no curl, and there is no internet to get it from
+  mkdir /tmp/bin
+  cat > /tmp/bin/curl <<'EOC'
+#!/bin/sh
+for a; do case $a in http*) f=${a#http://site:8000/} ;; esac; to=$a; done
+cp "/site/$f" "$to"
+EOC
+  chmod +x /tmp/bin/curl; PATH=/tmp/bin:$PATH
+fi
+for round in 1 2; do DARKHUNT_PACKAGES_URL=$base sh < /tmp/install.sh || wrong "install.sh, round $round"; done
+has "$new"
 EOS
 
 log() { echo "$W/$(tr '/:' '__' <<< "$1").log"; }

@@ -104,7 +104,7 @@ gpgkey=https://packages.darkhunt.ai/key.asc
 END
 
 cp "$KEY" "$SITE/key.asc"
-cp index.html "$SITE/index.html"
+cp index.html install.sh "$SITE/"
 size=$(du -sm "$SITE" | cut -f 1)
 [ "$size" -lt 900 ] || stop "The site has $size MB. GitHub Pages allows 1 GB"
 echo "$versions" > "$LIST"
