@@ -1,33 +1,53 @@
-# Darkhunt package repositories
+# Darkhunt Inspect for Linux
 
-This repository publishes the `apt` and `rpm` packages of
-[Darkhunt Inspect](https://github.com/darkhunt-security/darkhunt-inspect-installer)
-at `packages.darkhunt.ai`, with GitHub Pages.
+**See what is really installed and running on your server:** programs and libraries with their exact versions,
+services, certificates and open ports. It is free to use, it only reads, and it uploads nothing.
+
+## Install
 
 ```bash
 curl -fsSL https://packages.darkhunt.ai/install.sh | sudo sh
 ```
 
-## Publish a version
+## Make a report
 
-Actions > **Publish** > Run workflow, with the version, such as `0.41.0`. The job:
+```bash
+sudo darkhunt-inspect -out ~/reports/app-1
+```
 
-1. downloads the packages of that release and of the versions in the file `versions`, and checks the signature of
-   each release, its checksums and the signature of each rpm;
-2. keeps the newest 5 versions, and builds and signs the lists for `apt`, `zypper` and `dnf`;
-3. installs, updates and removes the program on Ubuntu, Debian, openSUSE and Rocky Linux;
-4. publishes the site, and then writes the versions into the file `versions`.
+Then open `inventory.html` in a browser. This is what you get, here from a test server with made-up applications
+([open the whole report](https://darkhunt-security.github.io/darkhunt-inspect-installer/examples/linux.html)):
 
-That file is on the branch `published`, which has nothing else. The branch `main` takes pull requests only.
+[![Report of an Ubuntu 24.04 server: version, memory and disk, running programs with replaced files, and the versions of an application's packages](https://raw.githubusercontent.com/darkhunt-security/darkhunt-inspect-installer/main/docs/report-linux.png)](https://darkhunt-security.github.io/darkhunt-inspect-installer/examples/linux.html)
 
-If a step fails, the site stays as it was. To take a version back, remove it from `versions` and run the job without a version.
+## Systems, updates and removal
 
-## Files
+New versions come with the updates of your system. You can also do it by hand:
 
-| File | What it is |
-|---|---|
-| `key.asc` | the public key of the packages and lists, fingerprint `2F8C 8D3A 239F C0CC AEDA 1F5A 4AF8 43ED 37B3 BC2D` |
-| `release-key.pem` | the public key of the releases of Darkhunt Inspect |
-| `install.sh` | installs the package with one line, on the site at `packages.darkhunt.ai/install.sh` |
-| `scripts/build.sh` | builds the site |
-| `scripts/check.sh` | tries the site on real systems, before or after it is published |
+| System | Update | Remove |
+|---|---|---|
+| Ubuntu, Debian | `sudo apt-get update`<br>`sudo apt-get install darkhunt-inspect` | `sudo apt-get remove darkhunt-inspect` |
+| SUSE, openSUSE | `sudo zypper refresh`<br>`sudo zypper update darkhunt-inspect` | `sudo zypper remove darkhunt-inspect` |
+| Red Hat, Rocky Linux,<br>AlmaLinux, Fedora | `sudo dnf upgrade --refresh darkhunt-inspect` | `sudo dnf remove darkhunt-inspect` |
+
+It runs on Intel, AMD and ARM processors. Every version is installed on Ubuntu, Debian, openSUSE and Rocky Linux before we
+publish it here.
+
+**Windows, Mac or Kubernetes?** See the [quick start](https://github.com/darkhunt-security/darkhunt-inspect-installer#quick-start)
+of Darkhunt Inspect. The [wiki](https://github.com/darkhunt-security/darkhunt-inspect-installer/wiki) has the full documentation.
+
+## What the script does
+
+[`install.sh`](install.sh) adds `packages.darkhunt.ai` to the package sources of your system, lets the system trust our
+key, and installs the package. Nothing else is changed. If you don't want to run a script from the web, the same commands
+are on [packages.darkhunt.ai](https://packages.darkhunt.ai), one by one.
+
+All packages and lists are signed with [this key](https://packages.darkhunt.ai/key.asc). Its fingerprint:
+
+```
+2F8C 8D3A 239F C0CC AEDA  1F5A 4AF8 43ED 37B3 BC2D
+```
+
+---
+
+This repository has the scripts behind `packages.darkhunt.ai`. For maintainers: [how a version is published](PUBLISHING.md).
