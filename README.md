@@ -34,7 +34,7 @@ It runs on Intel, AMD and ARM processors. Every version is installed on Ubuntu, 
 publish it here.
 
 **Windows, Mac or Kubernetes?** See the [quick start](https://github.com/darkhunt-security/darkhunt-inspect-installer#quick-start)
-of Darkhunt Inspect. The [wiki](https://github.com/darkhunt-security/darkhunt-inspect-installer/wiki) has the full documentation.
+of Darkhunt Inspect. The full documentation is on [docs.darkhunt.ai](https://docs.darkhunt.ai/inspect/).
 
 ## What the script does
 
