@@ -1,6 +1,6 @@
 name: Publish
 
-# Started by hand, because not every release of Darkhunt Inspect goes to the servers of all users.
+# The release job of Darkhunt Inspect starts it with the new version, if all needed tests were green. It can be started by hand too.
 on:
   workflow_dispatch:
     inputs:

@@ -2,7 +2,12 @@
 
 For maintainers. To install the tool, see the [README](README.md).
 
-Actions > **Publish** > Run workflow, with the version, such as `0.41.0`. The job:
+**Every release of Darkhunt Inspect comes here by itself.** Its release job starts the job **Publish** with the new version, but only
+if all needed tests of the change were green. If not, run the job `linux` of that release again once they are.
+
+By hand, for example to publish an older version or to try again: Actions > **Publish** > Run workflow, with the version, such as `0.41.0`.
+
+The job:
 
 1. downloads the packages of that release and of the versions in the file `versions`, and checks the signature of
    each release, its checksums and the signature of each rpm;
