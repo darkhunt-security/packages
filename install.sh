@@ -5,7 +5,7 @@
 # the system trust our key, and installs the package. New versions then come with the updates of the system.
 set -eu
 BASE=${DARKHUNT_PACKAGES_URL:-https://packages.darkhunt.ai}
-MORE=https://github.com/darkhunt-security/darkhunt-inspect-installer#quick-start
+MORE=https://docs.darkhunt.ai/inspect/install-and-update/#install
 
 stop() { echo "$*" >&2; exit 1; }
 get() { curl -fsSL --retry 3 "$BASE/$1" -o "$2" || stop "$BASE/$1 can't be downloaded. Nothing was installed."; }
@@ -44,7 +44,7 @@ main() {
     rpm_source /etc/yum.repos.d
     dnf install -y darkhunt-inspect || stop "dnf reported an error."
   else
-    stop "This system has no apt-get, zypper or dnf. Other ways to install: $MORE"
+    stop "There is no package for this system: it has no apt-get, zypper or dnf. The program itself runs on any Linux, also on Alpine. How to install it there: $MORE"
   fi
 
   echo
